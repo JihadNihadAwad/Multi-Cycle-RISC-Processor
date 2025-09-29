@@ -1,0 +1,44 @@
+#bankdef code
+{
+	#bits 16 ; All instructions are 16 bits
+	#labelalign 16 ; Labels are 16 bits
+	#outp 0 ; Starts at the beginning of the file
+}
+
+#ruledef
+{
+	; I-Type 
+	; Mem Instructions
+        LW r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x5 @0b0 @reg1 @reg2 @imm
+	LBu r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x6 @0b0 @reg1 @reg2 @imm
+	LBs r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x6 @0b1 @reg1 @reg2 @imm
+	SW r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x7 @0b0 @reg1 @reg2 @imm
+	
+	; Arithmetic
+	ADDI r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x3 @0b0 @reg1 @reg2 @imm
+	ANDI r{reg1: u3}, r{reg2: u3}, {imm: u5} => 0x4 @0b0 @reg1 @reg2 @imm
+	
+	; Branch
+	BGT r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x8 @0b0 @reg1 @reg2 @imm
+	BLT r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0x9 @0b0 @reg1 @reg2 @imm
+	BEQ r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0xA @0b0 @reg1 @reg2 @imm
+	BNE r{reg1: u3}, r{reg2: u3}, {imm: s5} => 0xB @0b0 @reg1 @reg2 @imm
+	
+	BGTZ r{reg1: u3}, {imm: s5} => 0x8 @0b1 @reg1 @0b000  @imm
+	BLTZ r{reg1: u3}, {imm: s5} => 0x9 @0b1 @reg1 @0b000  @imm
+	BEQZ r{reg1: u3}, {imm: s5} => 0xA @0b1 @reg1 @0b000  @imm
+	BNEZ r{reg1: u3}, {imm: s5} => 0xB @0b1 @reg1 @0b000  @imm
+	
+	; R-Type
+ 	AND r{reg1: u3}, r{reg2: u3}, r{reg3: u3} => 0x0 @reg1 @reg2 @reg3 @0b000	
+	ADD r{reg1: u3}, r{reg2: u3}, r{reg3: u3} => 0x1 @reg1 @reg2 @reg3 @0b000
+	SUB r{reg1: u3}, r{reg2: u3}, r{reg3: u3} => 0x2 @reg1 @reg2 @reg3 @0b000
+	
+	; J-Type
+    	call {address: u12}  => 0xD @address
+	jmp {address: u12}   => 0xC @address
+   	ret                  => 0xE000
+	
+	; S-Type
+	Sv r{reg1: u3}, {imm: s9} => 0xF @reg1 @imm
+}
