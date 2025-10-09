@@ -80,5 +80,5 @@ Key verification tests include:
 
 **Course:** ENCS 4370 - Computer Architecture
 **Institution:** Birzeit University
-**Instructors:** Dr. Ayman Hroub & Mr. Aziz Qaroush
+**Instructors:** Dr. Ayman Hroub & Dr. Aziz Qaroush
 **Date:** 22/06/2024
